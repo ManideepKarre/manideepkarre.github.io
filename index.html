@@ -80,7 +80,13 @@
     text-transform: uppercase; text-decoration:none; color: var(--text-muted);
     transition: color .15s ease;
   }
-  nav.links a:hover{ color: var(--teal); }
+  nav.links a{ position: relative; }
+  nav.links a::after{
+    content:''; position:absolute; left:0; right:100%; bottom:-4px; height:1px;
+    background: var(--teal); transition: right .25s ease;
+  }
+  nav.links a:hover, nav.links a.active{ color: var(--teal); }
+  nav.links a:hover::after, nav.links a.active::after{ right:0; }
   /* ---------- HERO ---------- */
   .hero{ padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
   .eyebrow{
@@ -91,7 +97,17 @@
   .eyebrow::before{
     content:''; width:8px; height:8px; border-radius:50%;
     background: var(--teal); box-shadow: 0 0 0 3px var(--teal-dim);
+    animation: pulseDot 2.4s ease-in-out infinite;
   }
+  @keyframes pulseDot{
+    0%,100%{ box-shadow: 0 0 0 3px var(--teal-dim); }
+    50%{ box-shadow: 0 0 0 6px var(--teal-dim); }
+  }
+  @keyframes riseIn{
+    from{ opacity:0; transform: translateY(18px); }
+    to{ opacity:1; transform:none; }
+  }
+  .hero-anim{ animation: riseIn .7s cubic-bezier(.2,.8,.2,1) both; }
   h1.name{
     font-family: var(--mono); font-weight: 700; margin: 0;
     font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.02em; line-height: 1.02;
@@ -146,6 +162,30 @@
   }
   .reveal{ opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.in-view{ opacity:1; transform:none; }
+  /* stagger children of a revealed section: card, skill-group, tl-item, facts li, edu-entry, lang-item */
+  .reveal .card{ opacity:0; transform: translateY(14px); }
+  .reveal .skill-group, .reveal .tl-item,
+  .reveal .facts li, .reveal .edu-entry, .reveal .lang-item{
+    opacity:0; transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .reveal.in-view .card, .reveal.in-view .skill-group, .reveal.in-view .tl-item,
+  .reveal.in-view .facts li, .reveal.in-view .edu-entry, .reveal.in-view .lang-item{
+    opacity:1; transform:none;
+  }
+  .reveal.in-view .card:nth-child(1),  .reveal.in-view .skill-group:nth-child(1),
+  .reveal.in-view .tl-item:nth-child(1), .reveal.in-view .facts li:nth-child(1),
+  .reveal.in-view .edu-entry:nth-child(1), .reveal.in-view .lang-item:nth-child(1){ transition-delay:.05s; }
+  .reveal.in-view .card:nth-child(2),  .reveal.in-view .skill-group:nth-child(2),
+  .reveal.in-view .tl-item:nth-child(2), .reveal.in-view .facts li:nth-child(2),
+  .reveal.in-view .edu-entry:nth-child(2), .reveal.in-view .lang-item:nth-child(2){ transition-delay:.13s; }
+  .reveal.in-view .card:nth-child(3),  .reveal.in-view .skill-group:nth-child(3),
+  .reveal.in-view .tl-item:nth-child(3), .reveal.in-view .facts li:nth-child(3),
+  .reveal.in-view .edu-entry:nth-child(3), .reveal.in-view .lang-item:nth-child(3){ transition-delay:.21s; }
+  .reveal.in-view .card:nth-child(4),  .reveal.in-view .skill-group:nth-child(4),
+  .reveal.in-view .tl-item:nth-child(4), .reveal.in-view .facts li:nth-child(4),
+  .reveal.in-view .edu-entry:nth-child(4), .reveal.in-view .lang-item:nth-child(4){ transition-delay:.29s; }
+  .reveal.in-view .card:nth-child(5), .reveal.in-view .facts li:nth-child(5){ transition-delay:.37s; }
   /* ---------- ABOUT ---------- */
   .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
   .about-grid p{ color: var(--text); margin: 0 0 14px; }
@@ -175,9 +215,14 @@
   .proj-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card{
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 22px; display:flex; flex-direction:column; transition: border-color .15s ease, transform .15s ease;
+    padding: 22px; display:flex; flex-direction:column;
+    transition: border-color .2s ease, transform .35s cubic-bezier(.2,.8,.2,1),
+                box-shadow .35s ease, opacity .55s ease;
   }
-  .card:hover{ border-color: var(--border-strong); transform: translateY(-3px); }
+  .card:hover{
+    border-color: var(--border-strong); transform: translateY(-4px);
+    box-shadow: 0 14px 28px -14px rgba(94,234,212,0.22);
+  }
   .card .status{
     display:flex; align-items:center; gap:7px; font-family: var(--mono); font-size:11px;
     text-transform:uppercase; letter-spacing:.05em; color: var(--teal); margin-bottom: 12px;
@@ -270,35 +315,35 @@
 </header>
 <main id="top">
   <section class="hero wrap">
-    <p class="eyebrow">AI/ML &amp; Data Analyst · Berlin, Germany</p>
-    <h1 class="name">Manideep Karre</h1>
-    <p class="role">M.Sc. Big Data &amp; AI candidate, SRH Hochschule Berlin<span class="cursor"></span></p>
-    <p class="lede">I build machine learning pipelines and the dashboards that explain them —
+    <p class="eyebrow hero-anim" style="animation-delay:.02s">AI/ML &amp; Data Analyst · Berlin, Germany</p>
+    <h1 class="name hero-anim" style="animation-delay:.1s">Manideep Karre</h1>
+    <p class="role hero-anim" style="animation-delay:.18s" aria-label="M.Sc. Big Data &amp; AI candidate, SRH Hochschule Berlin"><span class="role-text" aria-hidden="true"></span><span class="cursor"></span></p>
+    <p class="lede hero-anim" style="animation-delay:.26s">I build machine learning pipelines and the dashboards that explain them —
       from a <b>96.7%-accurate</b> chatbot quality classifier to genetic-algorithm malware
       detection. Looking for an AI/ML or Data Analyst internship where I can ship things
       that get used.</p>
-    <div class="hero-actions">
+    <div class="hero-actions hero-anim" style="animation-delay:.34s">
       <a class="btn primary" href="#projects">View projects</a>
       <a class="btn ghost" href="mailto:karremanideep.2002@gmail.com">Get in touch</a>
     </div>
-    <div class="metric-row">
+    <div class="metric-row hero-anim" style="animation-delay:.42s">
       <div class="metric-chip" style="--fillw:96.7%">
-        <div class="num">96.7%</div>
+        <div class="num" data-target="96.7" data-suffix="%">96.7%</div>
         <div class="label">quality-classifier accuracy</div>
         <div class="meter"><div class="meter-fill"></div></div>
       </div>
       <div class="metric-chip" style="--fillw:92.5%">
-        <div class="num">92.5%</div>
+        <div class="num" data-target="92.5" data-suffix="%">92.5%</div>
         <div class="label">sentiment-classifier accuracy</div>
         <div class="meter"><div class="meter-fill"></div></div>
       </div>
       <div class="metric-chip" style="--fillw:100%">
-        <div class="num">4</div>
+        <div class="num" data-target="4" data-suffix="">4</div>
         <div class="label">shipped ML projects</div>
         <div class="meter"><div class="meter-fill"></div></div>
       </div>
       <div class="metric-chip" style="--fillw:100%">
-        <div class="num">4</div>
+        <div class="num" data-target="4" data-suffix="">4</div>
         <div class="label">languages spoken</div>
         <div class="meter"><div class="meter-fill"></div></div>
       </div>
@@ -518,10 +563,72 @@
 </footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Section / metric-chip reveal on scroll
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal, .metric-chip').forEach(el => io.observe(el));
+
+  // Count-up animation for hero metric numbers, synced with the meter fill
+  function animateNum(el){
+    if (el.dataset.animated) return;
+    el.dataset.animated = '1';
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const decimals = (el.dataset.target.split('.')[1] || '').length;
+    if (reduceMotion || !isFinite(target)) { el.textContent = target.toFixed(decimals) + suffix; return; }
+    const dur = 1100, start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(decimals) + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+  const numIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) animateNum(e.target); });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.metric-chip .num[data-target]').forEach(el => numIo.observe(el));
+
+  // Typewriter for the hero role line
+  const roleText = document.querySelector('.role-text');
+  const roleP = document.querySelector('.role');
+  if (roleText && roleP) {
+    const full = roleP.getAttribute('aria-label') || '';
+    if (reduceMotion) {
+      roleText.textContent = full;
+    } else {
+      let i = 0;
+      (function typeChar(){
+        roleText.textContent = full.slice(0, i);
+        i++;
+        if (i <= full.length) setTimeout(typeChar, 26);
+      })();
+    }
+  }
+
+  // Scrollspy: highlight the current section's nav link
+  const navLinks = Array.from(document.querySelectorAll('nav.links a'));
+  const navMap = new Map();
+  navLinks.forEach(a => {
+    const sec = document.querySelector(a.getAttribute('href'));
+    if (sec) navMap.set(sec, a);
+  });
+  const spyIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = navMap.get(entry.target);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  navMap.forEach((_, sec) => spyIo.observe(sec));
 </script>
 </body>
 </html>
