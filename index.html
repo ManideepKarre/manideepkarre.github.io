@@ -73,7 +73,9 @@
     background: linear-gradient(155deg, var(--teal), var(--amber));
     color:#081018; display:flex; align-items:center; justify-content:center;
     font-size:11px; font-weight:700; font-family: var(--mono);
+    overflow:hidden;
   }
+  .brand .mark img{ width:100%; height:100%; object-fit:cover; display:block; }
   nav.links{ display:flex; gap: 22px; flex-wrap: wrap; }
   nav.links a{
     font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em;
@@ -88,7 +90,23 @@
   nav.links a:hover, nav.links a.active{ color: var(--teal); }
   nav.links a:hover::after, nav.links a.active::after{ right:0; }
   /* ---------- HERO ---------- */
-  .hero{ padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
+  .hero{
+    padding: 88px 0 64px; border-bottom: 1px solid var(--border);
+    position: relative; isolation: isolate; overflow: hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(180deg, rgba(11,18,32,0) 55%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(11,18,32,0.96) 0%, rgba(11,18,32,0.88) 40%, rgba(11,18,32,0.55) 64%, rgba(11,18,32,0.34) 100%),
+      url('images/profile-banner.jpg');
+    background-size: 100% 100%, 100% 100%, cover;
+    background-position: center, center, center right;
+    background-repeat: no-repeat, no-repeat, no-repeat;
+  }
+  @media (max-width: 760px){
+    .hero::before{ background-position: center, center, 75% center; }
+  }
   .eyebrow{
     font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--teal); margin: 0 0 18px;
@@ -187,8 +205,14 @@
   .reveal.in-view .edu-entry:nth-child(4), .reveal.in-view .lang-item:nth-child(4){ transition-delay:.29s; }
   .reveal.in-view .card:nth-child(5), .reveal.in-view .facts li:nth-child(5){ transition-delay:.37s; }
   /* ---------- ABOUT ---------- */
-  .about-grid{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+  .about-grid{ display:grid; grid-template-columns: 172px 1.4fr 1fr; gap: 36px; }
   .about-grid p{ color: var(--text); margin: 0 0 14px; }
+  .about-photo{
+    width:172px; aspect-ratio: 4/5; border-radius: 14px; overflow:hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 14px 28px -16px rgba(0,0,0,0.5);
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
   .facts{ list-style:none; margin:0; padding:0; border: 1px solid var(--border); border-radius: 12px; overflow:hidden; }
   .facts li{
     display:flex; justify-content:space-between; gap: 12px; padding: 13px 16px;
@@ -302,7 +326,7 @@
 <body>
 <header class="site-nav">
   <div class="nav-inner">
-    <a href="#top" class="brand"><span class="mark">MK</span> manideep karre</a>
+    <a href="#top" class="brand"><span class="mark"><img src="images/profile-headshot.jpg" alt=""></span> manideep karre</a>
     <nav class="links">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
@@ -352,6 +376,7 @@
   <section id="about" class="wrap reveal">
     <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2></div>
     <div class="about-grid">
+      <div class="about-photo"><img src="images/profile-headshot.jpg" alt="Manideep Karre"></div>
       <div>
         <p>I'm a master's student in Big Data &amp; Artificial Intelligence at SRH Hochschule
           Berlin, with a working foundation in Python, machine learning, and full-stack
